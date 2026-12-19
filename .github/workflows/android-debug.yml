@@ -48,6 +48,36 @@ jobs:
           chmod +x gradlew
           ./gradlew :jre_lwjgl3glfw:build --no-daemon
 
+      - name: Generate placeholder Firebase config for CI build
+        working-directory: upstream/BattlyMobile2
+        run: |
+          mkdir -p app_pojavlauncher/src/debug
+          cat > app_pojavlauncher/src/debug/google-services.json <<'EOF'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "galaxy-java-launcher-ci",
+              "storage_bucket": "galaxy-java-launcher-ci.invalid"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                  "android_client_info": {
+                    "package_name": "com.tecnobros.battlylauncher.debug"
+                  }
+                },
+                "api_key": [
+                  {
+                    "current_key": "CI_ONLY_NOT_A_REAL_FIREBASE_KEY"
+                  }
+                ]
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+
       - name: Build debug APK
         working-directory: upstream/BattlyMobile2
         run: ./gradlew :app_pojavlauncher:assembleDebug --console=plain
