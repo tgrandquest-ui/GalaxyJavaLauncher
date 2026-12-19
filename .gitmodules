@@ -1,0 +1,3 @@
+[submodule "upstream/BattlyMobile2"]
+	path = upstream/BattlyMobile2
+	url = https://github.com/BattlyLauncher/BattlyMobile2.git
